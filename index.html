@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prima nota Grottino</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#14284b"><link rel="icon" href="icona-192.png"><link rel="apple-touch-icon" href="icona-192.png">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<style>
+/* layout: colonna unica da telefono, saldo in alto, tre schede */
+:root{--navy:#14284b;--gold:#a87f24;--bg:#f4f5f8;--card:#fff;--fg:#14213a;--mut:#5d6880;--line:#d9dde7;--in:#1b7a4b;--out:#b3362b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--navy:#1d355f;--gold:#e0b654;--bg:#0d1526;--card:#16213a;--fg:#eef1f8;--mut:#9aa6c0;--line:#2b3a5a;--in:#5fd197;--out:#ff8a7c;color-scheme:dark}}
+:root[data-theme="dark"]{--navy:#1d355f;--gold:#e0b654;--bg:#0d1526;--card:#16213a;--fg:#eef1f8;--mut:#9aa6c0;--line:#2b3a5a;--in:#5fd197;--out:#ff8a7c;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 40px}
+main{max-width:560px;margin:0 auto;display:grid;gap:12px}
+h1{margin:0;font:600 22px Georgia,serif}h2{margin:0 0 8px;font-size:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.hero{background:var(--navy);color:#fff;border-top:3px solid var(--gold)}
+.hero b{display:block;font-size:30px}.hero div{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+input,select,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;min-width:0;width:100%;box-sizing:border-box}
+header select,header input,header button{width:auto}
+button{cursor:pointer}button[aria-pressed="true"],.primary{background:var(--navy);color:#fff;border-color:var(--gold);font-weight:600}
+:focus-visible{outline:2px solid var(--gold)}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+label{display:grid;gap:4px;font-size:13px;color:var(--mut)}label input,label select{color:var(--fg);font-size:16px}
+form,.box{display:grid;gap:10px}.riga{border:1px solid var(--line);border-radius:8px;padding:10px}
+ul{list-style:none;margin:0;padding:0}li{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:9px 0}
+li span{flex:1;min-width:0;overflow-wrap:anywhere}small{color:var(--mut);display:block}
+li button{width:auto;padding:4px 10px;font-size:13px}
+.in{color:var(--in)}.out{color:var(--out)}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
+.msg{color:var(--gold);font-size:14px;margin:0}
+</style>
+</head><body>
+<main>
+<header><h1><img src="logo.png" alt="Grottino Gelateria Café, prima nota" style="display:block;height:52px;max-width:100%;object-fit:contain;background:#fff;border-radius:8px;padding:6px 10px;box-sizing:content-box"></h1><button type="button" id="esci" hidden>Esci</button></header>
+<p class="msg" id="stato" role="status">Collegamento all'archivio…</p>
+<form class="card" id="login" hidden><h2>Accedi</h2>
+<label>Chi sei<select id="utente"><option value="admin">Amministratore</option><option value="bar">Bar storico</option><option value="lab">Principe Umberto</option><option value="chiaiolella">Chiaiolella</option></select></label>
+<label>Password<input id="pw" type="password" autocomplete="current-password" required></label><button class="primary" id="entra">Entra</button><p class="msg" id="pwmsg" role="status"></p></form>
+<div class="box" id="app" hidden>
+<section class="card hero"><small style="color:#c9d3ea" id="heroTit"></small><b class="num" id="tot">–</b><div class="num"><span id="cassa"></span><span id="banca"></span></div></section>
+<nav class="row" id="tabs"></nav>
+<section class="card" data-tab="Registra">
+<form id="f">
+<div class="row" id="tipi"></div>
+<label id="lsede">Attività<select id="fsede"></select></label>
+<label>Data<input type="date" id="data" min="2026-12-01"></label>
+<div class="box" id="bIn"><div class="row"><label>Contanti (€)<input id="impC" inputmode="decimal" placeholder="0,00" autocomplete="off"></label><label>Pagamento elettronico (€)<input id="impE" inputmode="decimal" placeholder="0,00" autocomplete="off"></label></div><label>Voce<select id="cat"></select></label></div>
+<div class="box" id="bSp"><div class="box" id="spese"></div><button type="button" id="piu">+ Aggiungi un'altra spesa</button></div>
+<div class="box" id="bVer"><label>Contanti versati in banca (€)<input id="impV" inputmode="decimal" placeholder="0,00" autocomplete="off"></label></div>
+<label id="lnota">Nota (facoltativa)<input id="nota" maxlength="120"></label>
+<b class="num" id="totIns"></b>
+<button class="primary" id="salva" disabled>Registra</button>
+<p class="msg" id="esito" role="status"></p>
+</form>
+</section>
+<section class="card" data-tab="Movimenti" hidden><header><h2>Movimenti</h2><input type="month" class="mese" min="2026-12" aria-label="Mese"></header><ul id="lista"></ul></section>
+<section class="card" data-tab="Riepilogo" hidden><header><h2>Riepilogo</h2><input type="month" class="mese" min="2026-12" aria-label="Mese"></header>
+<div class="wrap"><table id="tab"></table></div><p></p><button id="csv">Scarica il mese in CSV</button><p class="msg" id="csvmsg"></p>
+<details id="saldi"><summary>Saldi iniziali (amministratore)</summary><form id="fs"></form></details>
+<details id="cambio"><summary>Cambia password (amministratore)</summary><form id="fp">
+<label>Di chi<select id="cu"><option value="admin">Amministratore</option><option value="bar">Bar storico</option><option value="lab">Principe Umberto</option><option value="chiaiolella">Chiaiolella</option></select></label>
+<label>Password attuale<input id="cv" type="password" autocomplete="off" required></label>
+<label>Nuova password (almeno 6 caratteri)<input id="cn" type="password" autocomplete="new-password" minlength="6" required></label>
+<label>Ripeti la nuova password<input id="cn2" type="password" autocomplete="new-password" minlength="6" required></label>
+<button>Cambia password</button><p class="msg" id="cmsg" role="status"></p></form></details></section>
+</div>
+</main>
+<script src="config.js"></script>
+<script>
+(()=>{
+const SEDI={bar:"Bar storico",lab:"Principe Umberto",chiaiolella:"Chiaiolella"},K=Object.keys(SEDI),PRIMO="2026-12";
+const CAT={Incasso:["Corrispettivi giornalieri","Ordini e consegne","Altro incasso"],Spesa:["Materie prime","Fornitori vari","Utenze","Personale","Manutenzione","Altra spesa"],Versamento:[]};
+const $=id=>document.getElementById(id),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const eur=c=>(c/100).toLocaleString("it-IT",{style:"currency",currency:"EUR",useGrouping:"always"});
+const oggi=()=>new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Rome"});
+let mio="",tipo="Incasso",tab="Registra",mese=oggi().slice(0,7)<PRIMO?PRIMO:oggi().slice(0,7);
+let db=null,live={},prima=[],saldi={},unsub=[],giro=0,pronto=false,toccata=false,puo=true;
+const vis=()=>mio==="admin"?K:[mio];
+const righe=()=>vis().flatMap(k=>live[k]||[]).sort((a,b)=>(b.data+b.creato).localeCompare(a.data+a.creato));
+function somma(list,k){let cassa=(saldi[k]||{}).cassa||0,banca=(saldi[k]||{}).banca||0;for(const m of list){if(m.sede!==k)continue;if(m.tipo==="Versamento"){cassa-=m.cents;banca+=m.cents;continue}const v=m.tipo==="Incasso"?m.cents:-m.cents;if(m.metodo==="Contanti")cassa+=v;else banca+=v}return{cassa,banca}}
+function render(){
+ const r=righe(),tutti=prima.concat(r);let c=0,b=0;for(const k of vis()){const s=somma(tutti,k);c+=s.cassa;b+=s.banca}
+ $("heroTit").textContent=(mio==="admin"?"Saldo di tutte le attività":"Saldo "+SEDI[mio])+" a fine "+new Date(mese+"-15").toLocaleDateString("it-IT",{month:"long",year:"numeric"});
+ $("tot").textContent=pronto?eur(c+b):"–";$("cassa").textContent=pronto?"Cassa "+eur(c):"";$("banca").textContent=pronto?"Banca "+eur(b):"";
+ const ul=$("lista");ul.replaceChildren();
+ if(!r.length)ul.append(el("li",pronto?"Nessun movimento in questo mese. Aggiungilo dalla scheda Registra.":"Caricamento…"));
+ for(const m of r){const li=el("li"),s=el("span",m.tipo==="Versamento"?"Versamento in banca":m.categoria);
+  s.append(el("small",[m.data.split("-").reverse().join("/"),SEDI[m.sede],m.tipo==="Versamento"?"":m.metodo,m.nota,m.attesa?"in invio…":""].filter(Boolean).join(" · ")));
+  const x=el("button","Elimina");x.type="button";x.disabled=!puo;x.hidden=mio!=="admin";x.onclick=()=>{if(x.dataset.ok){db.collection("movimenti").doc(m.id).delete().catch(()=>$("stato").textContent="Eliminazione non riuscita. Riprova.")}else{x.dataset.ok=1;x.textContent="Confermi?"}};
+  li.append(s,el("b",(m.tipo==="Spesa"?"− ":m.tipo==="Incasso"?"+ ":"")+eur(m.cents),"num "+(m.tipo==="Spesa"?"out":m.tipo==="Incasso"?"in":"")),x);ul.append(li)}
+ const t=$("tab");t.replaceChildren();const riga=(a,th)=>{const tr=el("tr");a.forEach(v=>tr.append(el(th?"th":"td",v,"num")));t.append(tr)};
+ riga(["Attività","Incassi","Spese","Differenza"],true);let I=0,S=0;
+ for(const k of vis()){let i=0,s=0;for(const m of r)if(m.sede===k){if(m.tipo==="Incasso")i+=m.cents;if(m.tipo==="Spesa")s+=m.cents}I+=i;S+=s;riga([SEDI[k],eur(i),eur(s),eur(i-s)])}
+ if(mio==="admin")riga(["Totale",eur(I),eur(S),eur(I-S)],true);
+}
+async function carica(){
+ const g=++giro;unsub.forEach(f=>f());unsub=[];live={};prima=[];pronto=false;render();if(!db)return;
+ const mesi=[];let [y,m]=PRIMO.split("-").map(Number);for(;;){const s=y+"-"+String(m).padStart(2,"0");if(s>=mese)break;mesi.push(s);if(++m>12){m=1;y++}}
+ const q=(k,s)=>db.collection("movimenti").where("sede","==",k).where("mese","==",s).limit(1000);
+ const map=d=>({...d.data(),id:d.id,attesa:d.metadata.hasPendingWrites});
+ const errore=()=>{$("stato").textContent="Archivio non raggiungibile. Controlla la connessione e riapri l'app."};
+ try{for(const s of mesi){const res=await Promise.all(vis().map(k=>q(k,s).get()));if(g!==giro)return;res.forEach(x=>prima.push(...x.docs.map(map)))}}catch(e){return errore()}
+ const ok=new Set();
+ for(const k of vis())unsub.push(q(k,mese).onSnapshot(sn=>{live[k]=sn.docs.map(map);if(!sn.metadata.fromCache){ok.add(k)}if(ok.size===vis().length){pronto=true;$("stato").textContent=puo?"":"Puoi solo leggere: chiedi al titolare il permesso di modifica."}render()},errore));
+}
+function scheda(n){tab=n;document.querySelectorAll("[data-tab]").forEach(s=>s.hidden=s.dataset.tab!==n);[...$("tabs").children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===n))}
+function scegliTipo(t){tipo=t;[...$("tipi").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));$("cat").replaceChildren(...CAT.Incasso.map(c=>el("option",c)));$("bIn").hidden=t!=="Incasso";$("bSp").hidden=t!=="Spesa";$("bVer").hidden=t!=="Versamento";$("lnota").hidden=t==="Spesa";$("esito").textContent="";totale()}
+function nuovaSpesa(v={}){
+ const d=el("div",null,"box riga");
+ const campo=(t,n)=>{const l=el("label",t);l.append(n);return l};
+ const scelta=(a,x)=>{const n=el("select");n.append(...a.map(o=>el("option",o)));if(x)n.value=x;return n};
+ const imp=el("input"),cat=scelta(CAT.Spesa,v.categoria),met=scelta(["Contanti","Elettronico","Bonifico"],v.metodo),nota=el("input");
+ imp.inputMode="decimal";imp.placeholder="0,00";imp.autocomplete="off";imp.className="s-imp";imp.value=v.testo||"";cat.className="s-cat";met.className="s-met";nota.className="s-nota";nota.maxLength=120;nota.value=v.nota||"";
+ const r=el("div",null,"row");r.append(campo("Importo (€)",imp),campo("Pagamento",met));
+ const x=el("button","Togli questa spesa");x.type="button";x.onclick=()=>{d.remove();if(!$("spese").children.length)nuovaSpesa();totale()};
+ d.append(campo("Voce",cat),r,campo("Nota (facoltativa)",nota),x);$("spese").append(d)}
+const testo=c=>(c/100).toFixed(2).replace(".",",");
+function voci(){
+ const nota=$("nota").value.trim();
+ if(tipo==="Incasso")return[["Contanti","impC"],["Elettronico","impE"]].map(([metodo,id])=>({testo:$(id).value,metodo,categoria:$("cat").value,nota}));
+ if(tipo==="Versamento")return[{testo:$("impV").value,metodo:"Contanti",categoria:"",nota}];
+ return[...$("spese").children].map(d=>{const g=c=>d.querySelector(c).value;return{testo:g(".s-imp"),metodo:g(".s-met"),categoria:g(".s-cat"),nota:g(".s-nota").trim()}})}
+function totale(){const t=voci().reduce((a,v)=>a+Math.max(cents(v.testo)||0,0),0);$("totIns").textContent=t?"Totale di questo inserimento: "+eur(t):""}
+function ruolo(){$("login").hidden=!!mio;$("app").hidden=$("esci").hidden=!mio;$("stato").textContent="";if(!mio){unsub.forEach(f=>f());unsub=[];++giro;live={};prima=[];saldi={};return}$("lsede").hidden=mio!=="admin";if(mio!=="admin")$("fsede").value=mio;$("saldi").hidden=$("cambio").hidden=mio!=="admin";$("cambio").open=false;$("fp").reset();$("cmsg").textContent="";carica()}
+function formSaldi(){const f=$("fs");if(f.contains(document.activeElement))return;f.replaceChildren();
+ for(const k of K){const r=el("div",null,"row");for(const c of["cassa","banca"]){const l=el("label",SEDI[k]+", "+c),i=el("input");i.id="s-"+k+"-"+c;i.inputMode="decimal";i.value=(((saldi[k]||{})[c]||0)/100).toFixed(2).replace(".",",");l.append(i);r.append(l)}f.append(r)}
+ const b=el("button","Salva i saldi iniziali"),p=el("p",null,"msg");b.disabled=!db||!puo;f.append(b,p)}
+function cents(s){s=s.trim().replace(/[€\s]/g,"");if(s.includes(","))s=s.replace(/\./g,"").replace(",",".");return /^-?\d+(\.\d{1,2})?$/.test(s)?Math.round(Number(s)*100):null}
+$("fsede").append(...K.map(k=>new Option(SEDI[k],k)));
+for(const n of["Registra","Movimenti","Riepilogo"]){const b=el("button",n);b.type="button";b.onclick=()=>scheda(n);$("tabs").append(b)}
+for(const t in CAT){const b=el("button",t==="Versamento"?"In banca":t);b.type="button";b.dataset.t=t;b.onclick=()=>scegliTipo(t);$("tipi").append(b)}
+$("data").value=oggi();$("data").onchange=()=>toccata=true;
+document.querySelectorAll(".mese").forEach(i=>{i.value=mese;i.onchange=()=>{if(!i.value||i.value<PRIMO)return;mese=i.value;document.querySelectorAll(".mese").forEach(x=>x.value=mese);carica()}});
+$("piu").onclick=()=>nuovaSpesa();$("f").oninput=totale;
+$("f").onsubmit=e=>{e.preventDefault();const data=toccata?$("data").value:oggi(),t=tipo,sede=$("fsede").value,msg=x=>$("esito").textContent=x;
+ if(!data||data<PRIMO)return msg("Scegli una data dal 1° dicembre 2026.");
+ const tutte=voci(),piene=tutte.filter(v=>v.testo.trim()||(t==="Spesa"&&v.nota));
+ if(!piene.length)return msg("Scrivi almeno un importo, per esempio 125,50.");
+ if(piene.some(v=>!(cents(v.testo)>0)))return msg("Controlla gli importi: nulla è stato registrato.");
+ const creato=new Date().toISOString(),lista=piene.map(v=>({v,m:{sede,tipo:t,cents:cents(v.testo),data,mese:data.slice(0,7),metodo:v.metodo,categoria:v.categoria,nota:v.nota,creato}}));
+ const somma=a=>eur(a.reduce((n,x)=>n+x.m.cents,0));
+ msg("Invio di "+somma(lista)+"…");
+ $("impC").value=$("impE").value=$("impV").value=$("nota").value="";$("spese").replaceChildren();nuovaSpesa();totale();toccata=false;$("data").value=oggi();
+ Promise.allSettled(lista.map(x=>db.collection("movimenti").add(x.m))).then(res=>{
+  const ko=lista.filter((x,i)=>res[i].status==="rejected"),ok=lista.filter(x=>!ko.includes(x));
+  if(ok.length&&data.slice(0,7)<mese)carica();
+  if(!ko.length)return msg(t+": registrati "+somma(ok)+" per "+SEDI[sede]+".");
+  if(t==="Spesa"){const vuote=[...$("spese").children].filter(d=>!d.querySelector(".s-imp").value);vuote.forEach(d=>d.remove());ko.forEach(x=>nuovaSpesa(x.v))}
+  else for(const x of ko)$(t==="Versamento"?"impV":x.m.metodo==="Contanti"?"impC":"impE").value=testo(x.m.cents);
+  $("data").value=data;toccata=true;$("fsede").value=sede;scegliTipo(t);
+  msg((ok.length?"Registrati solo "+somma(ok)+". ":"")+"Non registrati "+somma(ko)+": sono di nuovo nel modulo, premi Registra per riprovare.")});
+};
+$("fs").onsubmit=e=>{e.preventDefault();const o={},p=$("fs").lastChild;for(const k of K){o[k]={};for(const c of["cassa","banca"]){const v=cents($("s-"+k+"-"+c).value);if(v===null){p.textContent="Controlla gli importi.";return}o[k][c]=v}}
+ db.doc("config/saldi").set(o).then(()=>p.textContent="Saldi salvati.").catch(()=>p.textContent="Salvataggio non riuscito.")};
+const dl={save:async({filename,data})=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"text/csv"}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}};
+$("csv").onclick=async()=>{if(!dl){$("csvmsg").textContent="Qui il download non è disponibile.";return}
+ const q=v=>'"'+String(v).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';
+ const out=["Data;Attività;Tipo;Voce;Pagamento;Importo;Nota"].concat(righe().reverse().map(m=>[q(m.data),q(SEDI[m.sede]),q(m.tipo),q(m.categoria),q(m.metodo),(m.cents/100).toFixed(2).replace(".",","),q(m.nota)].join(";")));
+ try{await dl.save({filename:"prima-nota-"+mese+".csv",data:"\ufeff"+out.join("\r\n")})}catch(e){$("csvmsg").textContent="Download non eseguito."}};
+nuovaSpesa();scegliTipo("Incasso");scheda(tab);formSaldi();
+avvia().catch(()=>$("stato").textContent="Collegamento non riuscito. Controlla internet e il file config.js, poi ricarica.");
+async function avvia(){
+ const cfg=window.FIREBASE_CONFIG;
+ if(!cfg||!cfg.apiKey||cfg.apiKey.startsWith("INCOLLA")){$("stato").textContent="Manca la configurazione: compila il file config.js.";return}
+ const B="https://www.gstatic.com/firebasejs/12.19.0/firebase-";
+ const [A,U,F]=await Promise.all(["app","auth","firestore"].map(n=>import(B+n+".js")));
+ const app=A.initializeApp(cfg),auth=U.getAuth(app);
+ const fs=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})});
+ db=adattatore(F,fs);
+ $("stato").textContent="";
+ $("login").onsubmit=async e=>{e.preventDefault();$("pwmsg").textContent="Accesso…";
+  try{await U.signInWithEmailAndPassword(auth,$("utente").value+"@grottino.app",$("pw").value);$("pwmsg").textContent="";$("pw").value=""}
+  catch(x){$("pwmsg").textContent=x.code==="auth/network-request-failed"?"Manca la connessione.":"Accesso non riuscito. Controlla utente e password."}};
+$("fp").onsubmit=async e=>{e.preventDefault();const chi=$("cu").value,vecchia=$("cv").value,nuova=$("cn").value,msg=x=>$("cmsg").textContent=x;
+  if(mio!=="admin")return;
+  if(nuova!==$("cn2").value)return msg("Le due nuove password non coincidono.");
+  msg("Cambio in corso…");
+  const email=chi+"@grottino.app";
+  try{
+   // per le altre utenze usa un accesso separato, così l'amministratore resta collegato
+   const a=chi==="admin"?auth:(secondo||(secondo=U.initializeAuth(A.initializeApp(cfg,"secondo"),{persistence:U.inMemoryPersistence})));
+   if(chi==="admin")await U.reauthenticateWithCredential(a.currentUser,U.EmailAuthProvider.credential(email,vecchia));
+   else await U.signInWithEmailAndPassword(a,email,vecchia);
+   await U.updatePassword(a.currentUser,nuova);
+   if(chi!=="admin")await U.signOut(a);
+   $("fp").reset();msg("Password cambiata.");
+  }catch(x){msg(x.code==="auth/invalid-credential"||x.code==="auth/wrong-password"?"La password attuale non è corretta.":x.code==="auth/weak-password"||x.code==="auth/password-does-not-meet-requirements"?"La nuova password è troppo debole.":"Password non cambiata. Controlla la connessione e riprova.")}};
+ let secondo=null;
+ $("esci").onclick=()=>U.signOut(auth);
+ let ferma=null;
+ U.onAuthStateChanged(auth,u=>{
+  if(ferma){ferma();ferma=null}
+  const nome=u?u.email.split("@")[0]:"";
+  mio=nome==="admin"||K.includes(nome)?nome:"";
+  $("salva").disabled=!mio;ruolo();
+  if(mio)ferma=db.saldi(mio==="admin"?K:[mio],o=>{saldi=o;formSaldi();render()});
+ });
+}
+function adattatore(F,fs){
+ const snap=d=>({id:d.id,data:()=>d.data(),metadata:d.metadata});
+ const lista=q=>({docs:q.docs.map(snap),metadata:q.metadata});
+ const query=(nome,w)=>{const q=()=>F.query(F.collection(fs,nome),...w.map(x=>F.where(...x)));return{
+  where:(...x)=>query(nome,[...w,x]),limit:()=>query(nome,w),
+  get:async()=>lista(await F.getDocs(q())),
+  onSnapshot:(ok,ko)=>F.onSnapshot(q(),{includeMetadataChanges:true},r=>ok(lista(r)),ko),
+  add:m=>F.addDoc(F.collection(fs,nome),m),
+  doc:id=>({delete:()=>F.deleteDoc(F.doc(fs,nome,id))})}};
+ return{collection:n=>query(n,[]),
+  doc:()=>({set:o=>{const b=F.writeBatch(fs);for(const k in o)b.set(F.doc(fs,"saldi",k),o[k]);return b.commit()}}),
+  saldi:(ks,cb)=>{const o={},f=ks.map(k=>F.onSnapshot(F.doc(fs,"saldi",k),d=>{o[k]=d.data()||{};cb(o)},()=>{}));return()=>f.forEach(x=>x())}};
+}
+})();
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script>
+</body></html>
