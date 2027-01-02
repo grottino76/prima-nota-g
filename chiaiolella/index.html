@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><base href="../"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Grottino Chiaiolella</title>
+<link rel="manifest" href="chiaiolella/manifest.json"><meta name="theme-color" content="#14284b"><link rel="icon" href="icona-192.png"><link rel="apple-touch-icon" href="icona-192.png">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<style>
+/* layout: colonna unica da telefono, saldo in alto, tre schede */
+:root{--navy:#14284b;--gold:#a87f24;--bg:#f4f5f8;--card:#fff;--fg:#14213a;--mut:#5d6880;--line:#d9dde7;--in:#1b7a4b;--out:#b3362b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--navy:#1d355f;--gold:#e0b654;--bg:#0d1526;--card:#16213a;--fg:#eef1f8;--mut:#9aa6c0;--line:#2b3a5a;--in:#5fd197;--out:#ff8a7c;color-scheme:dark}}
+:root[data-theme="dark"]{--navy:#1d355f;--gold:#e0b654;--bg:#0d1526;--card:#16213a;--fg:#eef1f8;--mut:#9aa6c0;--line:#2b3a5a;--in:#5fd197;--out:#ff8a7c;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 40px}
+main{max-width:560px;margin:0 auto;display:grid;gap:12px}
+h1{margin:0;font:600 22px Georgia,serif}h2{margin:0 0 8px;font-size:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.hero{background:var(--navy);color:#fff;border-top:3px solid var(--gold)}
+.hero b{display:block;font-size:34px}.hero .sedi{display:grid;gap:4px;margin:0 0 12px;border-bottom:1px solid #ffffff33;padding-bottom:10px}.sedi p{display:flex;justify-content:space-between;margin:0;font-size:16px}.hero div{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}.hero .due{display:grid;margin:6px 0 10px}
+input,select,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;min-width:0;width:100%;box-sizing:border-box}
+header select,header input,header button{width:auto}
+button{cursor:pointer}button[aria-pressed="true"],.primary{background:var(--navy);color:#fff;border-color:var(--gold);font-weight:600}
+:focus-visible{outline:2px solid var(--gold)}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+label{display:grid;gap:4px;font-size:13px;color:var(--mut)}label input,label select{color:var(--fg);font-size:16px}
+form,.box{display:grid;gap:10px}.riga{border:1px solid var(--line);border-radius:8px;padding:10px}
+ul{list-style:none;margin:0;padding:0}li{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:9px 0}
+li span{flex:1;min-width:0;overflow-wrap:anywhere}small{color:var(--mut);display:block}
+li button{width:auto;padding:4px 10px;font-size:13px}
+.in{color:var(--in)}.out{color:var(--out)}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
+.hero label{color:#c9d3ea}.hero input,.hero button{color:var(--fg)}.hero .periodo,.hero .rapidi{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin:8px 0}.hero .rapidi button{padding:6px;font-size:13px}
+.msg{color:var(--gold);font-size:14px;margin:0}
+
+/* veste grafica */
+.chi{margin:0;background:var(--navy);color:#fff;border-radius:12px;padding:14px;text-align:center;font-size:20px;font-weight:700}
+section[data-tab="Registra"] #tipi button:last-child:nth-child(odd){grid-column:1/-1}
+.tiles p:last-child{grid-column:1/-1}
+section[data-tab="Registra"] #tipi{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+.rc{display:flex;justify-content:space-between;gap:8px;margin:4px 0}.verdetto{font-size:22px;font-weight:700;margin:10px 0 0;text-align:center}
+.hero.corto .sedi,.hero.corto .tiles{display:none}
+body{padding-bottom:96px;-webkit-tap-highlight-color:transparent}
+.card{border-radius:18px;padding:16px;border-color:transparent;box-shadow:0 1px 2px #0b15300f,0 8px 24px -14px #0b153040}
+input,select,button{border-radius:12px;min-height:44px}
+.primary{min-height:52px;font-size:17px;border-radius:14px;background:linear-gradient(135deg,var(--navy),#28477e)}
+#tipi{background:var(--bg);padding:4px;border-radius:16px;gap:4px}
+#tipi button{border-color:transparent;background:transparent}
+#tipi button[aria-pressed="true"]{color:#fff;border-color:transparent;background:var(--navy)}
+#tipi button[data-t="Incasso"][aria-pressed="true"]{background:#1b7a4b}
+#tipi button[data-t="Spesa"][aria-pressed="true"]{background:#b3362b}
+.riga{border-radius:16px;background:var(--bg)}
+.hero{background:linear-gradient(150deg,#0f2040,var(--navy) 55%,#2a4a80);border-top:0;border-bottom:4px solid var(--gold);padding:18px}
+.hero .due b{font-size:40px;letter-spacing:-.02em;line-height:1.15}
+.hero input{background:var(--card)}
+.hero .rapidi{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.hero .rapidi button{background:#ffffff1f;border-color:#ffffff33;color:#fff;border-radius:999px;font-size:12px;min-height:38px;padding:4px;line-height:1.15}
+.hero .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tiles p{margin:0;background:#ffffff17;border-radius:12px;padding:8px 10px;font-size:12px;color:#c9d3ea}
+.hero .tiles b{font-size:18px;color:#fff}
+#tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding:8px max(16px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+#tabs button{max-width:190px;justify-self:center;border-color:transparent;font-size:14px}
+li.giorno{justify-content:space-between;border-top:0;padding:14px 0 4px;font-size:13px;font-weight:700;color:var(--mut);text-transform:capitalize}
+li i{width:10px;height:10px;border-radius:50%;flex:none;background:var(--navy)}li i.in{background:var(--in)}li i.out{background:var(--out)}
+li .az{display:grid;gap:4px}li .az button{min-height:32px}
+li .val{flex:none;text-align:right}
+.filtri{display:grid;gap:8px;margin:8px 0}
+.barre p{margin:8px 0 2px;display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.barre div{height:8px;border-radius:9px;background:var(--gold)}
+h3{font-size:15px;margin:18px 0 4px}
+details{border-top:1px solid var(--line);padding:12px 0 0;margin-top:12px}summary{font-weight:600;cursor:pointer;min-height:32px}
+#mod{margin:8px 0;border:2px solid var(--gold)}
+
+/* inserimento: bianco, oro, tasti grandi */
+section[data-tab="Registra"]{--card:#fff;--fg:#14213a;--mut:#5d6880;--line:#e3d5b0;--bg:#fbf9f3;--in:#1b7a4b;--out:#b3362b;--navy:#14284b;--gold:#c9a24a;background:#fff;color:#14213a;color-scheme:light;border:1.5px solid #c9a24a;border-top:6px solid #c9a24a}
+section[data-tab="Registra"] #tipi{background:#fff;padding:0;gap:8px}
+section[data-tab="Registra"] #tipi button{min-height:64px;border:2px solid #e3d5b0;font-weight:700;font-size:17px;background:#fff;color:#14284b}
+section[data-tab="Registra"] #tipi button[aria-pressed="true"]{background:#14284b;color:#fff;border-color:#c9a24a}
+section[data-tab="Registra"] input,section[data-tab="Registra"] select{min-height:52px;border:1.5px solid #e3d5b0;font-size:17px}
+section[data-tab="Registra"] #impC,section[data-tab="Registra"] #impE,section[data-tab="Registra"] #impV,section[data-tab="Registra"] .s-imp{font-size:24px;font-weight:700}
+section[data-tab="Registra"] button{min-height:52px}
+section[data-tab="Registra"] .primary{min-height:60px;font-size:19px;background:#fff;color:#14284b;border:2.5px solid #c9a24a;border-radius:999px;box-shadow:0 4px 14px -8px #a87f24}
+section[data-tab="Registra"] .primary:active{background:#f6eed8}
+section[data-tab="Registra"] .primary:disabled{opacity:.5}
+section[data-tab="Registra"] .msg{color:#8a6716}
+
+#login{background:#fff;color:#14213a;border:1.5px solid #c9a24a;border-top:6px solid #c9a24a;--fg:#14213a;--card:#fff;--mut:#5d6880;color-scheme:light}
+#login input{border:1.5px solid #e3d5b0;min-height:52px}
+#login .primary{background:#fff;color:#14284b;border:2.5px solid #c9a24a;border-radius:999px}
+</style>
+</head><body>
+<main>
+<header><h1><img src="logo.png" alt="Grottino Gelateria Café, prima nota" style="display:block;height:52px;max-width:100%;object-fit:contain;background:#fff;border-radius:8px;padding:6px 10px;box-sizing:content-box"></h1><button type="button" id="esci" hidden>Esci</button></header>
+<p class="msg" id="stato" role="status">Collegamento all'archivio…</p>
+<form class="card" id="login" hidden><p class="chi" id="chi"></p>
+<label hidden>Chi sei<select id="utente"><option value="admin">Amministratore</option><option value="bar">Bar storico</option><option value="lab">Principe Umberto</option><option value="chiaiolella">Chiaiolella</option></select></label>
+<label>Password<input id="pw" type="password" autocomplete="current-password" required></label><button class="primary" id="entra">Entra</button><p class="msg" id="pwmsg" role="status"></p></form>
+<div class="box" id="app" hidden>
+<section class="card hero" id="hero"><small style="color:#c9d3ea" id="heroTit"></small><div class="periodo"><label>Dal<input type="date" id="dal" min="2026-12-01"></label><label>Al<input type="date" id="al" min="2026-12-01"></label></div>
+<div class="rapidi"><button type="button" data-p="oggi">Oggi</button><button type="button" data-p="settimana">Questa settimana</button><button type="button" data-p="mese">Questo mese</button><button type="button" data-p="tutto">Tutto</button></div>
+<div class="due"><span>Saldo contanti del periodo<b class="num" id="cassa">–</b></span></div><div class="sedi num" id="persede"></div><div class="tiles"><p>Riporto iniziale<b class="num" id="rip">–</b></p><p>Incassi contanti<b class="num" id="incC">–</b></p><p>Spese contanti<b class="num" id="spC">–</b></p><p>Versato in banca<b class="num" id="vers">–</b></p><p>Incassi POS<b class="num" id="incP">–</b></p><p>Prelievi dalla banca<b class="num" id="prelB">–</b></p><p>Prelievi titolare<b class="num" id="prelT">–</b></p><p>Svuotamenti cassa<b class="num" id="svuot">–</b></p><p><span id="finel">In cassa</span><b class="num" id="fine">–</b></p></div></section>
+<nav class="row" id="tabs"></nav>
+<section class="card" data-tab="Registra">
+<form id="f">
+<div class="row" id="tipi"></div>
+<label id="lsede">Attività<select id="fsede"></select></label>
+<label>Data<input type="date" id="data" min="2026-12-01"></label>
+<div class="box" id="bIn"><div class="row"><label>Contanti (€)<input id="impC" inputmode="decimal" placeholder="0,00" autocomplete="off"></label><label>POS (€)<input id="impE" inputmode="decimal" placeholder="0,00" autocomplete="off"></label></div><label hidden>Voce<select id="cat"></select></label><label>Numero chiusura (facoltativo)<input id="impZ" inputmode="numeric" maxlength="12" autocomplete="off"></label></div>
+<div class="box" id="bSp"><div class="box" id="spese"></div><button type="button" id="piu">+ Aggiungi un'altra spesa</button></div>
+<datalist id="forn"></datalist>
+<div class="box" id="bVer"><label>Versamento in banca di tutta l'azienda (€)<input id="impV" inputmode="decimal" placeholder="0,00" autocomplete="off"></label></div>
+<div class="box" id="bPre"><label>Importo prelevato (€)<input id="impP" inputmode="decimal" placeholder="0,00" autocomplete="off"></label><label>Tipo di prelievo<select id="prda"><option value="Banca">Dalla banca, entra in cassa</option><option value="Titolare">Dalla cassa, prelievo del titolare</option></select></label></div>
+<div class="box" id="bSv"><label>Contanti ritirati dal cassetto (€)<input id="impS" inputmode="decimal" placeholder="0,00" autocomplete="off"></label><small id="svinfo"></small><button type="button" id="svtutto">Svuota tutto</button></div>
+<label id="lnota">Nota (facoltativa)<input id="nota" maxlength="120"></label>
+<b class="num" id="totIns"></b>
+<button class="primary" id="salva" disabled>Registra</button>
+<p class="msg" id="esito" role="status"></p>
+</form>
+<details id="chiusura"><summary>Cambio turno (solo controllo)</summary><div class="box"><small id="ch-chi"></small><datalist id="operatori"></datalist><div class="box" id="turno"></div></div></details>
+</section>
+<section class="card" data-tab="Movimenti" hidden><header><h2>Movimenti</h2><small class="quando"></small></header><div class="filtri"><input id="cerca" type="search" placeholder="Cerca fornitore, fattura, nota…" aria-label="Cerca"><div class="row"><select id="ftipo" aria-label="Tipo"><option value="">Tutti i tipi</option><option value="Incasso">Incassi</option><option value="Spesa">Spese</option><option value="Versamento">Versamenti</option><option value="Prelievo">Prelievi</option><option value="Svuotamento">Svuotamenti</option></select><select id="fsed" aria-label="Attività"><option value="">Tutte le attività</option></select></div></div>
+<form id="mod" class="card" hidden><b id="modt"></b><div class="row"><label>Importo (€)<input id="m-imp" inputmode="decimal"></label><label>Data<input type="date" id="m-data" min="2026-12-01"></label></div><label id="m-lmet">Pagamento<select id="m-met"><option value="Contanti">Contanti</option><option value="Elettronico">POS / elettronico</option><option value="Bonifico">Bonifico</option></select></label><div class="box" id="m-sp"><label>Fornitore<input id="m-forn" list="forn" maxlength="60"></label><div class="row"><label>N. fattura<input id="m-fatt" maxlength="30"></label><label>Data fattura<input type="date" id="m-dfat"></label></div></div><label>Nota<input id="m-nota" maxlength="120"></label><button class="primary">Salva le modifiche</button><button type="button" id="m-no">Annulla</button><p class="msg" id="m-msg" role="status"></p></form>
+<ul id="lista"></ul></section>
+<section class="card" data-tab="Riepilogo" hidden><header><h2>Riepilogo</h2><small class="quando"></small></header>
+<div class="wrap"><table id="tab"></table></div><p></p><button id="pdf" type="button" class="primary">Scarica il periodo in PDF</button><p></p><button id="csv">Scarica il periodo in CSV</button><p class="msg" id="csvmsg"></p>
+<div class="barre" id="analisi"></div>
+<details id="storico"><summary>Controllo turni</summary><ul id="lchius"></ul></details>
+<details id="anagrafica"><summary>Fornitori salvati</summary><ul id="lforn"></ul></details>
+<details id="nomi"><summary>Nomi delle attività</summary><form id="fn"><label>Prima attività<input id="n-bar" maxlength="30"></label><label>Seconda attività<input id="n-lab" maxlength="30"></label><label>Terza attività<input id="n-chiaiolella" maxlength="30"></label><button>Salva i nomi</button><p class="msg" id="nmsg" role="status"></p></form></details>
+<details id="saldi"><summary>Saldi iniziali (amministratore)</summary><form id="fs"></form></details>
+<details id="cambio"><summary>Cambia password (amministratore)</summary><form id="fp">
+<label>Di chi<select id="cu"><option value="admin">Amministratore</option><option value="bar">Bar storico</option><option value="lab">Principe Umberto</option><option value="chiaiolella">Chiaiolella</option></select></label>
+<label>Password attuale<input id="cv" type="password" autocomplete="off" required></label>
+<label>Nuova password (almeno 6 caratteri)<input id="cn" type="password" autocomplete="new-password" minlength="6" required></label>
+<label>Ripeti la nuova password<input id="cn2" type="password" autocomplete="new-password" minlength="6" required></label>
+<button>Cambia password</button><p class="msg" id="cmsg" role="status"></p></form></details></section>
+</div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script>window.PUNTO="chiaiolella"</script>
+<script src="config.js"></script>
+<script>
+(()=>{
+const SEDI={bar:"Bar storico",lab:"Principe Umberto",chiaiolella:"Chiaiolella"},K=Object.keys(SEDI),PRIMO="2026-12";
+SEDI.az="Cassa centrale";
+const SOLOADMIN=t=>CENTRALE(t)||t==="Svuotamento";
+const CENTRALE=t=>t==="Versamento"||t==="Prelievo";
+const effetto=m=>m.tipo==="Svuotamento"?0:m.tipo==="Versamento"?-m.cents:m.tipo==="Prelievo"?(m.metodo==="Banca"?m.cents:-m.cents):m.metodo!=="Contanti"?0:m.tipo==="Incasso"?m.cents:-m.cents;
+const CAT={Incasso:["Chiusura fiscale"],Spesa:["Materie prime","Fornitori vari","Utenze","Personale","Manutenzione","Altra spesa"],Versamento:[],Prelievo:[],Svuotamento:[]};
+const $=id=>document.getElementById(id),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const eur=c=>(c/100).toLocaleString("it-IT",{style:"currency",currency:"EUR",useGrouping:"always"});
+const oggi=()=>new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Rome"});
+let mio="",tipo="Incasso",tab="Registra",mese=oggi().slice(0,7)<PRIMO?PRIMO:oggi().slice(0,7),dal=mese+"-01",al=oggi();
+let db=null,live={},prima=[],saldi={},unsub=[],giro=0,pronto=false,toccata=false,puo=true;
+const vis=()=>mio==="admin"?[...K,"az"]:[mio];
+const finoAl=()=>prima.concat(vis().flatMap(k=>live[k]||[])).filter(m=>m.data<=al);
+const righe=()=>finoAl().filter(m=>m.data>=dal).sort((a,b)=>(b.data+b.creato).localeCompare(a.data+a.creato));
+const giorno=d=>d.split("-").reverse().join("/");
+function somma(list,k){let cassa=(saldi[k]||{}).cassa||0,banca=(saldi[k]||{}).banca||0;for(const m of list){if(m.tipo==="Svuotamento"){if(m.sede===k)cassa-=m.cents;if(k==="az")cassa+=m.cents;continue}if(m.sede!==k)continue;if(m.tipo==="Versamento"){cassa-=m.cents;banca+=m.cents;continue}if(m.tipo==="Prelievo"){if(m.metodo==="Banca"){cassa+=m.cents;banca-=m.cents}else cassa-=m.cents;continue}const v=m.tipo==="Incasso"?m.cents:-m.cents;if(m.metodo==="Contanti")cassa+=v;else banca+=v}return{cassa,banca}}
+let inCassa={};
+function render(){
+ const r=righe(),tutti=finoAl(),prima_=tutti.filter(m=>m.data<dal);let periodo=0,fine=0,rip=0;$("persede").replaceChildren();inCassa={};
+ for(const k of vis()){const n=somma(r,k).cassa-((saldi[k]||{}).cassa||0);periodo+=n;inCassa[k]=somma(tutti,k).cassa;fine+=inCassa[k];rip+=somma(prima_,k).cassa;const riga=el("p");riga.append(el("span",SEDI[k]),el("span",pronto?eur(n):"–"));$("persede").append(riga)}
+ const quando=dal===al?giorno(dal):"dal "+giorno(dal)+" al "+giorno(al);
+ $("heroTit").textContent=(mio==="admin"?"Tutte le attività":SEDI[mio]||"")+", "+quando;
+ document.querySelectorAll(".quando").forEach(x=>x.textContent=quando);
+ const tot=f=>eur(r.reduce((n,m)=>n+(f(m)?m.cents:0),0)),v=x=>pronto?x:"–";
+ $("cassa").textContent=v(eur(periodo));$("rip").textContent=v(eur(rip));$("fine").textContent=v(eur(fine));$("finel").textContent="In cassa al "+giorno(al);
+ $("incC").textContent=v(tot(m=>m.tipo==="Incasso"&&m.metodo==="Contanti"));
+ $("spC").textContent=v(tot(m=>m.tipo==="Spesa"&&m.metodo==="Contanti"));
+ $("vers").textContent=v(tot(m=>m.tipo==="Versamento"));
+ $("prelB").textContent=v(tot(m=>m.tipo==="Prelievo"&&m.metodo==="Banca"));$("prelT").textContent=v(tot(m=>m.tipo==="Prelievo"&&m.metodo==="Titolare"));
+ $("svuot").textContent=v(tot(m=>m.tipo==="Svuotamento"));
+ $("incP").textContent=v(tot(m=>m.tipo==="Incasso"&&m.metodo!=="Contanti"));
+ lista(r);tabelle(r);analisi(r);chiusure();cassetto();
+}
+function lista(r){
+ const ul=$("lista");ul.replaceChildren();
+ const q=$("cerca").value.trim().toLowerCase(),ft=$("ftipo").value,fsd=$("fsed").value;
+ const f=r.filter(m=>(!ft||m.tipo===ft)&&(!fsd||m.sede===fsd)&&(!q||[m.categoria,m.fornitore,m.fattura,m.nota,testo(m.cents)].join(" ").toLowerCase().includes(q)));
+ if(!f.length)ul.append(el("li",!pronto?"Caricamento…":r.length?"Nessun movimento con questi filtri.":"Nessun movimento in questo periodo. Aggiungilo dalla scheda Registra."));
+ let g="";
+ for(const m of f){
+  if(m.data!==g){g=m.data;const d=f.filter(x=>x.data===g),n=d.reduce((a,x)=>a+effetto(x),0),h=el("li",null,"giorno");h.append(el("b",new Date(g+"T12:00:00").toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"})),el("b","contanti "+(n>0?"+ ":"")+eur(n),"num"));ul.append(h)}
+  const li=el("li"),cl=m.tipo==="Spesa"?"out":m.tipo==="Incasso"?"in":"",s=el("span",nomeMov(m));
+  s.append(el("small",[SEDI[m.sede],m.fornitore?m.categoria:"",SOLOADMIN(m.tipo)?"":m.tipo==="Incasso"&&m.metodo!=="Contanti"?"POS":m.metodo,m.fattura||m.dataFattura?"fatt. "+(m.fattura||"")+(m.dataFattura?" del "+giorno(m.dataFattura):""):"",m.nota,m.attesa?"in invio…":""].filter(Boolean).join(" · ")));
+  const mo=el("button","Modifica");mo.type="button";mo.disabled=!puo;mo.onclick=()=>apriModifica(m);
+  const x=el("button","Elimina");x.type="button";x.disabled=!puo;x.onclick=()=>{if(x.dataset.ok){db.collection("movimenti").doc(m.id).delete().then(()=>{if(m.data.slice(0,7)<mese)carica()}).catch(()=>$("stato").textContent="Eliminazione non riuscita. Riprova.")}else{x.dataset.ok=1;x.textContent="Confermi?"}};
+  const az=el("div",null,"az");az.append(mo,x);
+  li.append(el("i",null,cl),s,el("b",(m.tipo==="Spesa"||m.metodo==="Titolare"?"− ":m.tipo==="Incasso"||m.metodo==="Banca"&&m.tipo==="Prelievo"?"+ ":"")+eur(m.cents),"num val "+cl),az);ul.append(li)}
+}
+function cassetto(){
+ const k=$("fsede").value,ok=pronto&&al>=oggi(),c=inCassa[k]||0;
+ $("svinfo").textContent=ok?"Nel cassetto di "+SEDI[k]+" risultano "+eur(c):"Per vedere quanto c'è nel cassetto, tocca Oggi in alto.";
+ $("svtutto").disabled=!ok||c<=0;$("svtutto").onclick=()=>{$("impS").value=testo(c);totale()}}
+const nomeMov=m=>m.tipo==="Svuotamento"?"Svuotamento cassa":m.tipo==="Versamento"?"Versamento in banca":m.tipo==="Prelievo"?(m.metodo==="Banca"?"Prelievo dalla banca":"Prelievo titolare"):m.fornitore||m.categoria;
+let inModifica=null;
+function apriModifica(m){inModifica=m;$("mod").hidden=false;$("modt").textContent="Modifica "+m.tipo.toLowerCase()+" - "+SEDI[m.sede];
+ $("m-imp").value=testo(m.cents);$("m-data").value=m.data;$("m-met").value=m.metodo==="POS"?"Elettronico":m.metodo;$("m-lmet").hidden=SOLOADMIN(m.tipo);$("m-sp").hidden=m.tipo!=="Spesa";
+ $("m-forn").value=m.fornitore||"";$("m-fatt").value=m.fattura||"";$("m-dfat").value=m.dataFattura||"";$("m-nota").value=m.nota||"";$("m-msg").textContent="";$("mod").scrollIntoView({block:"center"})}
+function salvaModifica(e){e.preventDefault();const m=inModifica,c=cents($("m-imp").value),d=$("m-data").value;
+ if(!(c>0)||!d||d<PRIMO)return $("m-msg").textContent="Controlla importo e data.";
+ const o={cents:c,data:d,mese:d.slice(0,7),metodo:SOLOADMIN(m.tipo)?m.metodo:$("m-met").value,nota:$("m-nota").value.trim()};
+ if(m.tipo==="Spesa"){o.fornitore=nomeNoto($("m-forn").value);o.fattura=$("m-fatt").value.trim();o.dataFattura=$("m-dfat").value;salvaFornitori([o])}
+ $("m-msg").textContent="Salvataggio…";
+ db.collection("movimenti").doc(m.id).update(o).then(()=>{if(inModifica===m){inModifica=null;$("mod").hidden=true}if(m.mese<mese||o.mese<mese)carica()}).catch(()=>$("m-msg").textContent="Modifica non salvata. Riprova.")}
+function tabelle(r){
+ const t=$("tab");t.replaceChildren();const riga=(a,th)=>{const tr=el("tr");a.forEach(v=>tr.append(el(th?"th":"td",v,"num")));t.append(tr)};
+ for(const [titolo,tp,altro] of[["Incassi","Incasso","POS"],["Spese","Spesa","Banca"]]){
+  riga([titolo,"Contanti",altro],true);let C=0,P=0;
+  for(const k of vis().filter(k=>k!=="az")){let x=0,y=0;for(const m of r)if(m.sede===k&&m.tipo===tp){if(m.metodo==="Contanti")x+=m.cents;else y+=m.cents}C+=x;P+=y;riga([SEDI[k],eur(x),eur(y)])}
+  if(mio==="admin")riga(["Totale",eur(C),eur(P)],true);
+ }
+}
+function analisi(r){
+ const box=$("analisi");box.replaceChildren();const sp=r.filter(m=>m.tipo==="Spesa");
+ for(const [titolo,campo] of[["Spese per voce","categoria"],["Spese per fornitore","fornitore"]]){
+  const t=new Map();for(const m of sp)if(m[campo])t.set(m[campo],(t.get(m[campo])||0)+m.cents);
+  if(!t.size)continue;const a=[...t].sort((x,y)=>y[1]-x[1]).slice(0,10);box.append(el("h3",titolo));
+  for(const [n,c] of a){const p=el("p"),b=el("div");p.append(el("span",n),el("b",eur(c),"num"));b.style.width=Math.max(2,c/a[0][1]*100)+"%";box.append(p,b)}}
+}
+async function carica(){
+ const g=++giro;unsub.forEach(f=>f());unsub=[];live={};prima=[];pronto=false;render();if(!db||mio!=="admin")return;
+ const mesi=[];let [y,m]=PRIMO.split("-").map(Number);for(;;){const s=y+"-"+String(m).padStart(2,"0");if(s>=mese)break;mesi.push(s);if(++m>12){m=1;y++}}
+ const q=(k,s)=>db.collection("movimenti").where("sede","==",k).where("mese","==",s).limit(1000);
+ const map=d=>({...d.data(),id:d.id,attesa:d.metadata.hasPendingWrites});
+ const errore=()=>{$("stato").textContent="Archivio non raggiungibile. Controlla la connessione e riapri l'app."};
+ try{for(const s of mesi){const res=await Promise.all(vis().map(k=>q(k,s).get()));if(g!==giro)return;res.forEach(x=>prima.push(...x.docs.map(map)))}}catch(e){return errore()}
+ const ok=new Set();
+ for(const k of vis())unsub.push(q(k,mese).onSnapshot(sn=>{live[k]=sn.docs.map(map);if(!sn.metadata.fromCache){ok.add(k)}if(ok.size===vis().length){pronto=true;$("stato").textContent=puo?"":"Puoi solo leggere: chiedi al titolare il permesso di modifica."}render()},errore));
+}
+function scheda(n){tab=n;$("hero").classList.toggle("corto",n!=="Registra");document.querySelectorAll("[data-tab]").forEach(s=>s.hidden=s.dataset.tab!==n);[...$("tabs").children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===n))}
+function scegliTipo(t){tipo=t;[...$("tipi").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));$("cat").replaceChildren(...CAT.Incasso.map(c=>el("option",c)));$("bIn").hidden=t!=="Incasso";$("bSp").hidden=t!=="Spesa";$("bVer").hidden=t!=="Versamento";$("bPre").hidden=t!=="Prelievo";$("bSv").hidden=t!=="Svuotamento";cassetto();$("lsede").hidden=mio!=="admin"||CENTRALE(t);$("lnota").hidden=t==="Spesa";$("esito").textContent="";totale()}
+function nuovaSpesa(v={}){
+ const d=el("div",null,"box riga");
+ const campo=(t,n)=>{const l=el("label",t);l.append(n);return l};
+ const scelta=(a,x)=>{const n=el("select");n.append(...a.map(o=>el("option",o)));if(x)n.value=x;return n};
+ const imp=el("input"),cat=scelta(CAT.Spesa,v.categoria),met=scelta(["Contanti","Elettronico","Bonifico"],v.metodo),nota=el("input");
+ const forn=el("input"),fatt=el("input"),dfat=el("input");forn.className="s-forn";forn.setAttribute("list","forn");forn.maxLength=60;forn.placeholder="Scrivi o scegli";forn.autocomplete="off";forn.value=v.fornitore||"";fatt.className="s-fatt";fatt.maxLength=30;fatt.value=v.fattura||"";dfat.className="s-dfat";dfat.type="date";dfat.value=v.dataFattura||"";
+ const rf=el("div",null,"row");rf.append(campo("N. fattura",fatt),campo("Data fattura",dfat));
+ imp.inputMode="decimal";imp.placeholder="0,00";imp.autocomplete="off";imp.className="s-imp";imp.value=v.testo||"";cat.className="s-cat";met.className="s-met";nota.className="s-nota";nota.maxLength=120;nota.value=v.nota||"";
+ const r=el("div",null,"row");r.append(campo("Importo (€)",imp),campo("Pagamento",met));
+ const x=el("button","Togli questa spesa");x.type="button";x.onclick=()=>{d.remove();if(!$("spese").children.length)nuovaSpesa();totale()};
+ d.append(campo("Fornitore",forn),rf,campo("Voce",cat),r,campo("Nota (facoltativa)",nota),x);forn.onchange=()=>{const f=fornitori.find(x=>x.id===chiave(forn.value));if(!f)return;if(CAT.Spesa.includes(f.categoria))cat.value=f.categoria;if(["Contanti","Elettronico","Bonifico"].includes(f.metodo))met.value=f.metodo};
+ $("spese").append(d)}
+const testo=c=>(c/100).toFixed(2).replace(".",",");
+function voci(){
+ const nota=$("nota").value.trim();
+ if(tipo==="Incasso")return[["Contanti","impC"],["Elettronico","impE"]].map(([metodo,id])=>({testo:$(id).value,metodo,categoria:$("cat").value,nota:[$("impZ").value.trim()?"n. "+$("impZ").value.trim():"",nota].filter(Boolean).join(" · ")}));
+ if(tipo==="Versamento")return[{testo:$("impV").value,metodo:"Contanti",categoria:"",nota}];
+ if(tipo==="Svuotamento")return[{testo:$("impS").value,metodo:"Contanti",categoria:"",nota}];
+ if(tipo==="Prelievo")return[{testo:$("impP").value,metodo:$("prda").value,categoria:"",nota}];
+ return[...$("spese").children].map(d=>{const g=c=>d.querySelector(c).value;return{testo:g(".s-imp"),metodo:g(".s-met"),categoria:g(".s-cat"),nota:g(".s-nota").trim(),fornitore:nomeNoto(g(".s-forn")),fattura:g(".s-fatt").trim(),dataFattura:g(".s-dfat")}})}
+let fornitori=[];
+const chiave=n=>n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,80);
+const nomeNoto=n=>{n=n.trim().replace(/\s+/g," ");const f=fornitori.find(x=>x.id===chiave(n));return f?f.nome:n};
+function mostraFornitori(docs){
+ fornitori=docs.map(d=>({id:d.id,nome:String(d.data().nome||""),categoria:d.data().categoria,metodo:d.data().metodo})).sort((a,b)=>a.nome.localeCompare(b.nome,"it"));
+ $("forn").replaceChildren(...fornitori.map(f=>new Option(f.nome)));
+ const ul=$("lforn");ul.replaceChildren();if(!fornitori.length)ul.append(el("li","Si salvano da soli quando registri una spesa."));
+ for(const f of fornitori){const li=el("li"),x=el("button","Togli");x.type="button";x.onclick=()=>{if(!x.dataset.ok){x.dataset.ok=1;x.textContent="Confermi?";return}db.collection("fornitori").doc(f.id).delete().catch(()=>$("stato").textContent="Fornitore non eliminato. Riprova.")};li.append(el("span",f.nome),x);ul.append(li)}}
+const ascoltaFornitori=()=>db.collection("fornitori").onSnapshot(sn=>mostraFornitori(sn.docs),()=>{});
+function salvaFornitori(voci){for(const v of voci){const id=v.fornitore&&chiave(v.fornitore);if(!id)continue;const f=fornitori.find(x=>x.id===id);
+ if(!f||(v.categoria&&(f.categoria!==v.categoria||f.metodo!==v.metodo)))db.doc("fornitori/"+id).set({nome:f?f.nome:v.fornitore,categoria:v.categoria||"",metodo:v.categoria?v.metodo:""}).catch(()=>{})}}
+const PREDEF={...SEDI};
+const PUNTO=window.PUNTO||"admin";
+const titoloPunto=()=>$("chi").textContent=PUNTO==="admin"?"Amministratore":SEDI[PUNTO];
+function applicaNomi(o){
+ for(const k of K){SEDI[k]=String((o&&o[k])||PREDEF[k]).slice(0,30);
+  document.querySelectorAll('option[value="'+k+'"]').forEach(x=>x.textContent=SEDI[k]);
+  const c=$("c-"+k);if(c)c.parentNode.firstChild.textContent=SEDI[k];
+  const n=$("n-"+k);if(n&&document.activeElement!==n)n.value=SEDI[k]}
+ try{localStorage.setItem("nomi",JSON.stringify(SEDI))}catch(e){}
+ titoloPunto();formSaldi();render()}
+const ascoltaNomi=()=>db.doc("config/nomi").onSnapshot(d=>applicaNomi(d.data()),()=>{});
+function salvaNomi(e){e.preventDefault();const o={};for(const k of K)o[k]=$("n-"+k).value.trim()||PREDEF[k];
+ db.doc("config/nomi").set(o).then(()=>$("nmsg").textContent="Nomi salvati.").catch(()=>$("nmsg").textContent="Nomi non salvati. Riprova.")}
+const ieri=d=>{const x=new Date(d+"T12:00:00Z");x.setUTCDate(x.getUTCDate()-1);return x.toISOString().slice(0,10)};
+const sedeCh=()=>mio==="admin"?$("fsede").value:mio;
+const operatori=()=>{try{const a=JSON.parse(localStorage.getItem("operatori"));return Array.isArray(a)?a:[]}catch(e){return[]}};
+const mostraOperatori=()=>$("operatori").replaceChildren(...operatori().map(n=>new Option(n)));
+const ricordaOperatore=n=>{try{localStorage.setItem("operatori",JSON.stringify([...new Set([n,...operatori()])].slice(0,20)));mostraOperatori()}catch(e){}};
+const ora=t=>new Date(t).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"});
+const esito=d=>d===0?"Torna":d>0?"In più "+eur(d):"Mancano "+eur(-d);
+const rigaRc=(n,v)=>{const r=el("p",null,"rc");r.append(el("span",n),el("b",v,"num"));return r};
+const verdetto=(t,d)=>el("p",t+": "+esito(d),"verdetto "+(d===0?"in":"out"));
+let giroCh=0;
+const campoT=(testoL,id,tipoC)=>{const l=el("label",testoL),i=el("input");i.id=id;i.autocomplete="off";if(tipoC==="nome"){i.setAttribute("list","operatori");i.maxLength=40;i.placeholder="Nome e cognome"}else{i.inputMode="decimal";i.placeholder="0,00"}l.append(i);return l};
+const tasto=(t,f,cls)=>{const b=el("button",t,cls);b.type="button";b.disabled=!puo;b.onclick=async()=>{b.disabled=true;try{await f()}finally{b.disabled=!puo}};return b};
+const nomeDi=id=>$(id).value.trim().replace(/\s+/g," ");
+async function delGiorno(col,k,d){const res=await db.collection(col).where("sede","==",k).where("data","==",d).limit(1000).get();return res.docs.map(x=>({...x.data(),id:x.id}))}
+async function preparaChiusura(){
+ const g=++giroCh,k=sedeCh(),box=$("turno");box.replaceChildren();mostraOperatori();
+ $("ch-chi").textContent=k?SEDI[k]+", "+giorno(oggi()):"";
+ if(!db||!k||!$("chiusura").open)return;
+ box.textContent="Caricamento…";
+ try{
+  const t=[...await delGiorno("turni",k,ieri(oggi())),...await delGiorno("turni",k,oggi())].sort((a,b)=>a.creato.localeCompare(b.creato));
+  const ult=t[t.length-1];
+  if(g!==giroCh)return;
+  if(ult&&ult.stato==="aperto")return passoEntra(ult);
+  let fondo=null;
+  if(ult){const base=ult.stato==="confermato"?ult.ricevuto:ult.contato,da=ult.oraEntra||ult.creato;
+   const m=[...await delGiorno("movimenti",k,ieri(oggi())),...await delGiorno("movimenti",k,oggi())];
+   fondo=Math.max(base-m.filter(x=>x.tipo==="Svuotamento"&&x.creato>da).reduce((n,x)=>n+x.cents,0),0)}
+  if(g===giroCh)passoLascia(k,fondo)
+ }catch(e){if(g===giroCh){box.replaceChildren(el("p","Non riesco a leggere i turni. Controlla la connessione.","msg"),tasto("Riprova",preparaChiusura))}}}
+function passoLascia(k,fondo){
+ const box=$("turno"),msg=el("p",null,"msg");box.replaceChildren();
+ const l=el("label","Turno"),sel=el("select");sel.id="t-turno";sel.append(...["Mattina","Pomeriggio","Sera"].map(x=>el("option",x)));
+ const h=+new Date().toLocaleTimeString("it-IT",{hour:"2-digit",timeZone:"Europe/Rome"}).slice(0,2);sel.value=h<15?"Mattina":h<20?"Pomeriggio":"Sera";l.append(sel);
+ box.append(el("h3","1. Chi lascia"),campoT("Operatore che lascia","t-nome","nome"),l,campoT("Contanti trovati a inizio turno (€)","t-fondo"),campoT("Incassi in contanti del turno (€)","t-inc"),campoT("Uscite in contanti del turno: spese e ritiri (€)","t-usc"),campoT("Contanti contati adesso (€)","t-cont"),
+  tasto("Passa la cassa",async()=>{
+   const nome=nomeDi("t-nome"),v=["t-fondo","t-inc","t-usc","t-cont"].map(i=>cents($(i).value));
+   if(!nome)return msg.textContent="Scrivi il nome di chi lascia.";
+   if(v.some(n=>n===null||n<0))return msg.textContent="Compila tutti gli importi (scrivi 0 se non c'è nulla).";
+   const [f,inc,usc,cont]=v,d=oggi(),adesso=new Date().toISOString(),atteso=f+inc-usc;
+   const o={sede:k,data:d,turno:sel.value,lascia:nome,fondo:f,incassi:inc,uscite:usc,contato:cont,atteso,differenza:cont-atteso,creato:adesso,stato:"aperto"};
+   const id=k+"_"+d+"_"+Date.now();msg.textContent="Salvataggio…";
+   try{await db.collection("turni").doc(id).set(o);ricordaOperatore(nome);passoEntra({...o,id})}catch(e){msg.textContent="Non salvato. Controlla la connessione e riprova."}},"primary"),msg);
+ if(fondo!==null)$("t-fondo").value=testo(fondo)}
+function passoEntra(t){
+ const box=$("turno"),msg=el("p",null,"msg"),doc=()=>db.collection("turni").doc(t.id);box.replaceChildren();
+ const errore=()=>msg.textContent="Non salvato. Controlla la connessione e riprova.";
+ const chiudi=async o=>{await doc().update(o);risultato({...t,...o})};
+ if(t.primo===undefined){
+  box.append(el("h3","2. Chi entra"),el("p",t.lascia+" ha passato la cassa alle "+ora(t.creato)+". Conta i contanti e scrivi quanto trovi."),campoT("Operatore che entra","t-entra","nome"),campoT("Contanti contati (€)","t-ric"),
+   tasto("Controlla e conferma",async()=>{
+    const nome=nomeDi("t-entra"),c=cents($("t-ric").value);
+    if(!nome)return msg.textContent="Scrivi il nome di chi entra.";
+    if(nome.toLowerCase()===t.lascia.toLowerCase())return msg.textContent="Chi entra deve essere una persona diversa da chi lascia.";
+    if(c===null||c<0)return msg.textContent="Scrivi i contanti contati (anche 0).";
+    const o={entra:nome,primo:c};if(c===t.contato)Object.assign(o,{ricevuto:c,consegna:0,oraEntra:new Date().toISOString(),stato:"confermato"});
+    try{ricordaOperatore(nome);if(c===t.contato)await chiudi(o);else{await doc().update(o);passoEntra({...t,...o})}}catch(e){errore()}},"primary"),msg,
+   tasto("Nessuno conta: nuovo turno",async()=>{try{await doc().update({stato:"non controllato"});preparaChiusura()}catch(e){errore()}}));
+ }else{
+  box.append(el("h3","Ricontate insieme"),el("p",t.lascia+" aveva contato "+eur(t.contato)+", "+t.entra+" ha trovato "+eur(t.primo)+".","verdetto out"),campoT("Contanti dopo il riconteggio (€)","t-ric2"),
+   tasto("Salva il riconteggio",async()=>{const c=cents($("t-ric2").value);if(c===null||c<0)return msg.textContent="Scrivi i contanti ricontati.";
+    try{await chiudi({ricevuto:c,consegna:c-t.contato,oraEntra:new Date().toISOString(),stato:"confermato"})}catch(e){errore()}},"primary"),msg)}}
+function risultato(t){
+ $("turno").replaceChildren(el("h3","3. Il check"),rigaRc("Inizio turno",eur(t.fondo)),rigaRc("+ Incassi contanti",eur(t.incassi)),rigaRc("− Uscite",eur(t.uscite)),rigaRc("Deve esserci",eur(t.atteso)),rigaRc("Contati da "+t.lascia,eur(t.contato)),verdetto("Turno",t.differenza),rigaRc("Trovati da "+t.entra,eur(t.ricevuto)),verdetto("Passaggio",t.consegna),el("p","Salvato. Non cambia la contabilità.","msg"),tasto("Nuovo turno",preparaChiusura))}
+let chiaveCh="",fermaCh=null,elencoCh=[];
+function chiusure(){
+ const key=mio==="admin"&&db?dal+al:"";
+ if(key!==chiaveCh){chiaveCh=key;if(fermaCh)fermaCh();fermaCh=null;elencoCh=[];
+  if(key)fermaCh=db.collection("turni").where("data",">=",dal).where("data","<=",al).limit(1000).onSnapshot(sn=>{elencoCh=sn.docs.map(x=>x.data());mostraChiusure()},()=>{})}
+ mostraChiusure()}
+function mostraChiusure(){
+ const ul=$("lchius");ul.replaceChildren();const a=[...elencoCh].sort((x,y)=>y.creato.localeCompare(x.creato));
+ if(!a.length)ul.append(el("li","Nessun cambio turno in questo periodo."));
+ for(const t of a){const ok=t.stato==="confermato",li=el("li"),s=el("span",t.turno+" · "+t.lascia+(t.entra?" → "+t.entra:""));
+  s.append(el("small",SEDI[t.sede]+" · "+giorno(t.data)+" "+ora(t.creato)),el("small","inizio "+eur(t.fondo)+" · incassi "+eur(t.incassi)+" · uscite "+eur(t.uscite)),el("small","deve esserci "+eur(t.atteso)+" · contati "+eur(t.contato)),
+   el("small",ok?"trovati "+eur(t.ricevuto)+(t.primo!==t.ricevuto||t.consegna?" (primo conteggio "+eur(t.primo)+")":""):t.stato==="aperto"?"in attesa di chi entra":"consegna non controllata"));
+  const b=el("div",null,"val");b.append(el("b","Turno: "+esito(t.differenza),t.differenza===0?"in":"out"));if(ok)b.append(el("small","Passaggio: "+esito(t.consegna),t.consegna===0?"in":"out"));
+  li.append(s,b);ul.append(li)}}
+function totale(){const t=voci().reduce((a,v)=>a+Math.max(cents(v.testo)||0,0),0);$("totIns").textContent=!t?"":tipo==="Incasso"?"Contanti "+eur(cents($("impC").value)>0?cents($("impC").value):0)+" · POS "+eur(cents($("impE").value)>0?cents($("impE").value):0):"Totale di questo inserimento: "+eur(t)}
+function ruolo(){for(const b of $("tipi").children)b.hidden=mio!=="admin"&&SOLOADMIN(b.dataset.t);if(mio!=="admin"&&SOLOADMIN(tipo))scegliTipo("Incasso");$("chiusura").open=false;$("login").hidden=!!mio;$("app").hidden=$("esci").hidden=!mio;$("stato").textContent="";if(!mio){unsub.forEach(f=>f());unsub=[];++giro;live={};prima=[];saldi={};return}$("hero").hidden=$("tabs").hidden=mio!=="admin";if(mio!=="admin")scheda("Registra");$("lsede").hidden=mio!=="admin"||CENTRALE(tipo);if(mio!=="admin")$("fsede").value=mio;$("saldi").hidden=$("cambio").hidden=mio!=="admin";$("cambio").open=false;$("fp").reset();$("cmsg").textContent="";carica()}
+function formSaldi(){const f=$("fs");if(f.contains(document.activeElement))return;f.replaceChildren();
+ for(const k of K){const r=el("div",null,"row");for(const c of["cassa","banca"]){const l=el("label",SEDI[k]+", "+c),i=el("input");i.id="s-"+k+"-"+c;i.inputMode="decimal";i.value=(((saldi[k]||{})[c]||0)/100).toFixed(2).replace(".",",");l.append(i);r.append(l)}f.append(r)}
+ const b=el("button","Salva i saldi iniziali"),p=el("p",null,"msg");b.disabled=!db||!puo;f.append(b,p)}
+function cents(s){s=s.trim().replace(/[€\s]/g,"");if(s.includes(","))s=s.replace(/\./g,"").replace(",",".");return /^-?\d+(\.\d{1,2})?$/.test(s)?Math.round(Number(s)*100):null}
+$("fsede").append(...K.map(k=>new Option(SEDI[k],k)));
+for(const n of["Registra","Movimenti","Riepilogo"]){const b=el("button",n);b.type="button";b.onclick=()=>scheda(n);$("tabs").append(b)}
+for(const t in CAT){const b=el("button",t==="Svuotamento"?"Svuota cassa":t==="Incasso"?"Chiusura fiscale":t);b.type="button";b.dataset.t=t;b.onclick=()=>scegliTipo(t);$("tipi").append(b)}
+$("data").value=oggi();$("data").onchange=()=>toccata=true;
+function periodo(a,b){
+ if(!a||!b||a<PRIMO+"-01"||a>b){$("dal").value=dal;$("al").value=al;return}
+ dal=a;al=b;$("dal").value=a;$("al").value=b;
+ if(b.slice(0,7)!==mese){mese=b.slice(0,7);carica()}else render()}
+$("dal").value=dal;$("al").value=al;
+$("dal").onchange=$("al").onchange=()=>{const a=$("dal").value,b=$("al").value;periodo(a,b)};
+document.querySelectorAll("[data-p]").forEach(x=>x.onclick=()=>{const t=oggi();const l=new Date(t+"T12:00:00Z");l.setUTCDate(l.getUTCDate()-(l.getUTCDay()+6)%7);periodo(x.dataset.p==="oggi"?t:x.dataset.p==="settimana"?l.toISOString().slice(0,10):x.dataset.p==="mese"?t.slice(0,7)+"-01":PRIMO+"-01",t)});
+$("piu").onclick=()=>nuovaSpesa();$("f").oninput=totale;
+$("f").onsubmit=e=>{e.preventDefault();const data=toccata?$("data").value:oggi(),t=tipo,sede=CENTRALE(tipo)?"az":$("fsede").value,msg=x=>$("esito").textContent=x;
+ if(!data||data<PRIMO)return msg("Scegli una data dal 1° dicembre 2026.");
+ const tutte=voci(),piene=tutte.filter(v=>v.testo.trim()||(t==="Spesa"&&(v.nota||v.fornitore||v.fattura||v.dataFattura)));
+ if(!piene.length)return msg("Scrivi almeno un importo, per esempio 125,50.");
+ if(piene.some(v=>!(cents(v.testo)>0)))return msg("Controlla gli importi: nulla è stato registrato.");
+ const creato=new Date().toISOString(),lista=piene.map(v=>({v,m:{sede,tipo:t,cents:cents(v.testo),data,mese:data.slice(0,7),metodo:v.metodo,categoria:v.categoria,nota:v.nota,creato,...(t==="Spesa"?{fornitore:v.fornitore,fattura:v.fattura,dataFattura:v.dataFattura}:{})}}));
+ if(t==="Spesa")salvaFornitori(piene);
+ const tot=a=>eur(a.reduce((n,x)=>n+x.m.cents,0));
+ const somma=a=>t!=="Incasso"?tot(a):a.map(x=>(x.m.metodo==="Contanti"?"contanti ":"POS ")+eur(x.m.cents)).join(" e ");
+ msg("Invio di "+somma(lista)+"…");
+ $("impC").value=$("impE").value=$("impV").value=$("impP").value=$("impS").value=$("impZ").value=$("nota").value="";$("spese").replaceChildren();nuovaSpesa();totale();toccata=false;$("data").value=oggi();
+ Promise.allSettled(lista.map(x=>db.collection("movimenti").add(x.m))).then(res=>{
+  const ko=lista.filter((x,i)=>res[i].status==="rejected"),ok=lista.filter(x=>!ko.includes(x));
+  if(ok.length&&data.slice(0,7)<mese)carica();
+  if(!ko.length)return msg(t+": registrati "+somma(ok)+" per "+SEDI[sede]+".");
+  if(t==="Spesa"){const vuote=[...$("spese").children].filter(d=>!d.querySelector(".s-imp").value);vuote.forEach(d=>d.remove());ko.forEach(x=>nuovaSpesa(x.v))}
+  else for(const x of ko)$(t==="Svuotamento"?"impS":t==="Prelievo"?"impP":t==="Versamento"?"impV":x.m.metodo==="Contanti"?"impC":"impE").value=testo(x.m.cents);
+  $("data").value=data;toccata=true;if(sede!=="az")$("fsede").value=sede;scegliTipo(t);
+  msg((ok.length?"Registrati solo "+somma(ok)+". ":"")+"Non registrati "+somma(ko)+": sono di nuovo nel modulo, premi Registra per riprovare.")});
+};
+$("fs").onsubmit=e=>{e.preventDefault();const o={},p=$("fs").lastChild;for(const k of K){o[k]={};for(const c of["cassa","banca"]){const v=cents($("s-"+k+"-"+c).value);if(v===null){p.textContent="Controlla gli importi.";return}o[k][c]=v}}
+ db.doc("config/saldi").set(o).then(()=>p.textContent="Saldi salvati.").catch(()=>p.textContent="Salvataggio non riuscito.")};
+const dl={save:async({filename,data})=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data]));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}};
+$("pdf").onclick=async()=>{const msg=x=>$("csvmsg").textContent=x;
+ if(!dl)return msg("Qui il download non è disponibile.");
+ if(!pronto)return msg("Dati non ancora caricati, riprova tra poco.");
+ if(!window.jspdf)return msg("Modulo PDF non caricato. Controlla internet e riapri l'app.");
+ const doc=new window.jspdf.jsPDF({orientation:"landscape"}),r=righe().reverse(),tutti=finoAl(),navy=[20,40,75];
+ const tabella=(head,body,y,num)=>{doc.autoTable({head:[head],body,startY:y,styles:{fontSize:9},headStyles:{fillColor:navy},didParseCell:c=>{if(num.includes(c.column.index))c.cell.styles.halign="right"}});return doc.lastAutoTable.finalY+8};
+ doc.setTextColor(...navy);doc.setFontSize(16);doc.text("Grottino Gelateria Café - Prima nota",14,15);
+ doc.setFontSize(11);doc.text("Periodo: dal "+giorno(dal)+" al "+giorno(al),14,22);
+ const t=[0,0,0,0,0,0,0,0,0],somme=vis().map(k=>{const m=r.filter(x=>x.sede===k),q=f=>m.reduce((n,x)=>n+(f(x)?x.cents:0),0);
+  const v=[q(x=>x.tipo==="Incasso"&&x.metodo==="Contanti"),q(x=>x.tipo==="Spesa"&&x.metodo==="Contanti"),q(x=>x.tipo==="Versamento")];
+  v.push(k==="az"?r.reduce((n,x)=>n+(x.tipo==="Svuotamento"?x.cents:0),0):-q(x=>x.tipo==="Svuotamento"),q(x=>x.tipo==="Prelievo"&&x.metodo==="Banca"),q(x=>x.tipo==="Prelievo"&&x.metodo==="Titolare"),somma(r,k).cassa-((saldi[k]||{}).cassa||0),somma(tutti,k).cassa,q(x=>x.tipo==="Incasso"&&x.metodo!=="Contanti"));v.forEach((n,i)=>t[i]+=n);return[SEDI[k],...v.map(eur)]});
+ somme.push(["Totale",...t.map(eur)]);
+ let y=tabella(["Attività","Incassi contanti","Spese contanti","Versato in banca","Svuotamenti","Prelevato da banca","Prelievo titolare","Saldo contanti periodo","In cassa al "+giorno(al),"Incassi POS"],somme,28,[1,2,3,4,5,6,7,8,9]);
+ tabella(["Data","Attività","Movimento","Fornitore / fattura","Pagamento","Importo","Nota"],r.map(m=>[giorno(m.data),SEDI[m.sede],SOLOADMIN(m.tipo)?nomeMov(m):m.tipo+" - "+m.categoria,
+  [m.fornitore,m.fattura?"n. "+m.fattura:"",m.dataFattura?"del "+giorno(m.dataFattura):""].filter(Boolean).join(" "),m.tipo==="Incasso"&&m.metodo!=="Contanti"?"POS":m.tipo==="Prelievo"?"":m.metodo,(m.tipo==="Spesa"||m.metodo==="Titolare"?"- ":"")+eur(m.cents),m.nota||""]),y,[5]);
+ try{await dl.save({filename:"prima-nota-"+dal+"_"+al+".pdf",data:doc.output("blob")});msg("")}catch(e){msg("Download non eseguito.")}};
+$("csv").onclick=async()=>{if(!dl){$("csvmsg").textContent="Qui il download non è disponibile.";return}
+ const q=v=>'"'+String(v).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';
+ const out=["Data;Attività;Tipo;Voce;Pagamento;Importo;Fornitore;N. fattura;Data fattura;Nota"].concat(righe().reverse().map(m=>[q(m.data),q(SEDI[m.sede]),q(m.tipo),q(m.categoria),q(m.tipo==="Incasso"&&m.metodo!=="Contanti"?"POS":m.metodo),(m.cents/100).toFixed(2).replace(".",","),q(m.fornitore||""),q(m.fattura||""),q(m.dataFattura||""),q(m.nota)].join(";")));
+ try{await dl.save({filename:"prima-nota-"+dal+"_"+al+".csv",data:"\ufeff"+out.join("\r\n")})}catch(e){$("csvmsg").textContent="Download non eseguito."}};
+for(const k of[...K,"az"])$("fsed").append(new Option(SEDI[k],k));
+$("cerca").oninput=$("ftipo").onchange=$("fsed").onchange=()=>lista(righe());
+$("mod").onsubmit=salvaModifica;$("m-no").onclick=()=>{inModifica=null;$("mod").hidden=true};
+$("fn").onsubmit=salvaNomi;
+$("chiusura").ontoggle=preparaChiusura;$("fsede").onchange=()=>{preparaChiusura();cassetto()};
+const invia=$("f").onsubmit;let confermata="";
+$("f").onsubmit=async e=>{e.preventDefault();
+ if(tipo==="Incasso"&&db){const k=$("fsede").value,d=toccata?$("data").value:oggi();
+  if(confermata!==k+d){confermata=k+d;$("salva").disabled=true;let gia=false;
+   try{gia=(await delGiorno("movimenti",k,d)).some(m=>m.tipo==="Incasso"&&m.categoria==="Chiusura fiscale")}catch(x){}
+   $("salva").disabled=!puo;
+   if(gia)return $("esito").textContent="C'è già una chiusura fiscale per quel giorno. Premi di nuovo Registra solo se è una seconda chiusura."}}
+ confermata="";invia(e)};
+nuovaSpesa();scegliTipo("Incasso");scheda(tab);formSaldi();
+try{const n=JSON.parse(localStorage.getItem("nomi"));if(n)applicaNomi(n)}catch(e){}
+titoloPunto();
+avvia().catch(()=>$("stato").textContent="Collegamento non riuscito. Controlla internet e il file config.js, poi ricarica.");
+async function avvia(){
+ const cfg=window.FIREBASE_CONFIG;
+ if(!cfg||!cfg.apiKey||cfg.apiKey.startsWith("INCOLLA")){$("stato").textContent="Manca la configurazione: compila il file config.js.";return}
+ const B="https://www.gstatic.com/firebasejs/12.19.0/firebase-";
+ const [A,U,F]=await Promise.all(["app","auth","firestore"].map(n=>import(B+n+".js")));
+ // ogni link tiene il proprio accesso, separato dagli altri
+ const app=A.initializeApp(cfg,PUNTO),auth=U.getAuth(app);
+ $("utente").value=PUNTO;
+ const fs=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})});
+ db=adattatore(F,fs);
+ $("stato").textContent="";
+ $("login").onsubmit=async e=>{e.preventDefault();$("pwmsg").textContent="Accesso…";
+  try{await U.signInWithEmailAndPassword(auth,$("utente").value+"@grottino.app",$("pw").value);$("pwmsg").textContent="";$("pw").value=""}
+  catch(x){$("pwmsg").textContent=x.code==="auth/network-request-failed"?"Manca la connessione.":"Accesso non riuscito. Controlla utente e password."}};
+$("fp").onsubmit=async e=>{e.preventDefault();const chi=$("cu").value,vecchia=$("cv").value,nuova=$("cn").value,msg=x=>$("cmsg").textContent=x;
+  if(mio!=="admin")return;
+  if(nuova!==$("cn2").value)return msg("Le due nuove password non coincidono.");
+  msg("Cambio in corso…");
+  const email=chi+"@grottino.app";
+  try{
+   // per le altre utenze usa un accesso separato, così l'amministratore resta collegato
+   const a=chi==="admin"?auth:(secondo||(secondo=U.initializeAuth(A.initializeApp(cfg,"secondo"),{persistence:U.inMemoryPersistence})));
+   if(chi==="admin")await U.reauthenticateWithCredential(a.currentUser,U.EmailAuthProvider.credential(email,vecchia));
+   else await U.signInWithEmailAndPassword(a,email,vecchia);
+   await U.updatePassword(a.currentUser,nuova);
+   if(chi!=="admin")await U.signOut(a);
+   $("fp").reset();msg("Password cambiata.");
+  }catch(x){msg(x.code==="auth/invalid-credential"||x.code==="auth/wrong-password"?"La password attuale non è corretta.":x.code==="auth/weak-password"||x.code==="auth/password-does-not-meet-requirements"?"La nuova password è troppo debole.":"Password non cambiata. Controlla la connessione e riprova.")}};
+ let secondo=null;
+ $("esci").onclick=()=>U.signOut(auth);
+ let ferma=null,fermaF=null,fermaN=null;
+ U.onAuthStateChanged(auth,u=>{
+  if(ferma){ferma();ferma=null}
+  if(fermaF){fermaF();fermaF=null;mostraFornitori([])}
+  const nome=u?u.email.split("@")[0]:"";
+  mio=nome===PUNTO?nome:"";
+  $("salva").disabled=!mio;ruolo();
+  if(mio)fermaF=ascoltaFornitori();
+  if(fermaN){fermaN();fermaN=null}
+  if(mio)fermaN=ascoltaNomi();
+  if(mio==="admin")ferma=db.saldi(K,o=>{saldi=o;formSaldi();render()});
+ });
+}
+function adattatore(F,fs){
+ const snap=d=>({id:d.id,data:()=>d.data(),metadata:d.metadata});
+ const lista=q=>({docs:q.docs.map(snap),metadata:q.metadata});
+ const query=(nome,w)=>{const q=()=>F.query(F.collection(fs,nome),...w.map(x=>F.where(...x)));return{
+  where:(...x)=>query(nome,[...w,x]),limit:()=>query(nome,w),
+  get:async()=>lista(await F.getDocs(q())),
+  onSnapshot:(ok,ko)=>F.onSnapshot(q(),{includeMetadataChanges:true},r=>ok(lista(r)),ko),
+  add:m=>F.addDoc(F.collection(fs,nome),m),
+  doc:id=>({set:o=>F.setDoc(F.doc(fs,nome,id),o),delete:()=>F.deleteDoc(F.doc(fs,nome,id)),update:o=>F.updateDoc(F.doc(fs,nome,id),o)})}};
+ return{collection:n=>query(n,[]),
+  doc:p=>p.startsWith("chiusure/")?{set:o=>F.setDoc(F.doc(fs,p),o),get:async()=>snap(await F.getDoc(F.doc(fs,p)))}:p.startsWith("fornitori/")||p==="config/nomi"?{set:o=>F.setDoc(F.doc(fs,p),o),onSnapshot:(ok,ko)=>F.onSnapshot(F.doc(fs,p),d=>ok(snap(d)),ko)}:({set:o=>{const b=F.writeBatch(fs);for(const k in o)b.set(F.doc(fs,"saldi",k),o[k]);return b.commit()}}),
+  saldi:(ks,cb)=>{const o={},f=ks.map(k=>F.onSnapshot(F.doc(fs,"saldi",k),d=>{o[k]=d.data()||{};cb(o)},()=>{}));return()=>f.forEach(x=>x())}};
+}
+})();
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script>
+</body></html>
